@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+/* Dark mode (default) */
+html.dark body,
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: #f1f5f9;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light mode */
+html.light body {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f8fafc 100%);
+  color: #1e293b;
+}
+body{
+  padding-top: 10%;
+}
+
+/* Custom scrollbar - Dark */
+html.dark ::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+/* Custom scrollbar - Light */
+html.light ::-webkit-scrollbar-track {
+  background: rgba(226, 232, 240, 0.8);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0ea5e9, #d946ef);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #38bdf8, #e879f9);
+}
+
+/* Glassmorphism card - Dark mode */
+@layer components {
+  .glass-card {
+    @apply bg-dark-800/60 backdrop-blur-xl border border-dark-700/50 rounded-2xl shadow-soft;
+  }
+  
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-dark-800/80 hover:border-primary-500/30 hover:shadow-glow;
+  }
+
+  /* Light mode cards */
+  html.light .glass-card {
+    @apply bg-white/80 border-gray-200/50;
+  }
+
+  html.light .glass-card-hover {
+    @apply hover:bg-white hover:border-primary-300/50;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 via-accent-400 to-primary-400 bg-clip-text text-transparent;
+  }
+
+  html.light .gradient-text {
+    @apply from-primary-600 via-accent-600 to-primary-600;
+  }
+
+  .gradient-border {
+    @apply relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl p-[1px] bg-gradient-to-r from-primary-500/50 via-accent-500/50 to-primary-500/50;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold py-3 px-6 rounded-xl 
+           shadow-lg shadow-primary-500/25 transition-all duration-300
+           hover:from-primary-400 hover:to-primary-500 hover:shadow-xl hover:shadow-primary-500/30
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-accent {
+    @apply bg-gradient-to-r from-accent-500 to-accent-600 text-white font-semibold py-3 px-6 rounded-xl 
+           shadow-lg shadow-accent-500/25 transition-all duration-300
+           hover:from-accent-400 hover:to-accent-500 hover:shadow-xl hover:shadow-accent-500/30
+           active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply bg-dark-700/50 text-dark-200 font-medium py-3 px-6 rounded-xl border border-dark-600/50
+           transition-all duration-300 hover:bg-dark-600/50 hover:text-white hover:border-dark-500
+           active:scale-95;
+  }
+
+  html.light .btn-ghost {
+    @apply bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200 hover:text-gray-900 hover:border-gray-300;
+  }
+
+  .input-field {
+    @apply w-full bg-dark-800/80 border border-dark-600/50 rounded-xl px-4 py-3 text-white
+           placeholder-dark-400 focus:outline-none focus:border-primary-500/50 focus:ring-2 
+           focus:ring-primary-500/20 transition-all duration-300;
+  }
+
+  html.light .input-field {
+    @apply bg-white border-gray-300 text-gray-900 placeholder-gray-400;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-500/20 text-primary-300 border border-primary-500/30;
+  }
+
+  .badge-success {
+    @apply badge bg-success-500/20 text-success-300 border border-success-500/30;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning-500/20 text-warning-300 border border-warning-500/30;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger-500/20 text-danger-300 border border-danger-500/30;
+  }
+
+  html.light .badge-primary {
+    @apply text-primary-700 bg-primary-100 border-primary-200;
+  }
+
+  html.light .badge-success {
+    @apply text-success-700 bg-success-100 border-success-200;
+  }
+
+  html.light .badge-warning {
+    @apply text-warning-700 bg-warning-100 border-warning-200;
+  }
+
+  html.light .badge-danger {
+    @apply text-danger-700 bg-danger-100 border-danger-200;
+  }
+
+  /* Text colors for light mode */
+  html.light .text-white {
+    color: #1e293b;
+  }
+
+  html.light .text-dark-200,
+  html.light .text-dark-300 {
+    color: #475569;
+  }
+
+  html.light .text-dark-400 {
+    color: #64748b;
+  }
+
+  html.light .text-dark-500 {
+    color: #94a3b8;
+  }
+
+  /* Background adjustments for light mode */
+  html.light .bg-dark-700\/30,
+  html.light .bg-dark-700\/50 {
+    background-color: rgba(241, 245, 249, 0.8);
+  }
+
+  html.light .bg-dark-800\/60,
+  html.light .bg-dark-800\/80 {
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+
+  html.light .border-dark-600\/50,
+  html.light .border-dark-700\/50 {
+    border-color: rgba(203, 213, 225, 0.5);
+  }
+}
+
+/* Telegram Web App specific styles */
+.telegram-webapp {
+  --tg-theme-bg-color: #0f172a;
+  --tg-theme-text-color: #f1f5f9;
+  --tg-theme-hint-color: #94a3b8;
+  --tg-theme-link-color: #0ea5e9;
+  --tg-theme-button-color: #0ea5e9;
+  --tg-theme-button-text-color: #ffffff;
+}
+
+html.light .telegram-webapp {
+  --tg-theme-bg-color: #f8fafc;
+  --tg-theme-text-color: #1e293b;
+  --tg-theme-hint-color: #64748b;
+}
+
+/* Safe area for mobile */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 20px);
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Number formatting for money */
+.money-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
